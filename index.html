@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人主页</title>
+    <meta
+      name="description"
+      content="一张简洁、清晰、有节奏感的个人主页，用来展示个人简介、能力、项目与联系方式。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="返回顶部">
+          <span class="brand-mark"></span>
+          <span id="brand-name">个人主页</span>
+        </a>
+        <nav class="site-nav" aria-label="主要导航">
+          <a href="#about">关于我</a>
+          <a href="#strengths">能力</a>
+          <a href="#projects">项目</a>
+          <a href="#contact">联系</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero section">
+          <div class="hero-copy reveal">
+            <p class="eyebrow" id="hero-status">正在更新中</p>
+            <h1 id="hero-title">把想法做成清晰、可用、耐看的产品体验。</h1>
+            <p class="hero-text" id="hero-description">
+              这里是我的线上名片，也是我整理作品、表达观点和记录成长的地方。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#projects">查看项目</a>
+              <a class="button button-secondary" href="#contact">联系我</a>
+            </div>
+          </div>
+
+          <aside class="hero-panel reveal" aria-label="个人概览">
+            <div class="panel-card panel-card-accent">
+              <p class="panel-label">当前关注</p>
+              <p class="panel-value" id="current-focus">Web 体验、内容表达与个人品牌</p>
+            </div>
+            <div class="panel-grid">
+              <div class="panel-card">
+                <p class="panel-label">角色定位</p>
+                <p class="panel-value" id="hero-role">开发者 / 设计爱好者</p>
+              </div>
+              <div class="panel-card">
+                <p class="panel-label">所在地</p>
+                <p class="panel-value" id="hero-location">中国</p>
+              </div>
+              <div class="panel-card">
+                <p class="panel-label">工作方式</p>
+                <p class="panel-value">长期主义、重视细节、快速迭代</p>
+              </div>
+              <div class="panel-card">
+                <p class="panel-label">更新时间</p>
+                <p class="panel-value" id="hero-updated">刚刚整理</p>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="section section-grid" id="about">
+          <div class="section-heading reveal">
+            <p class="eyebrow">关于我</p>
+            <h2>希望把个人网页做成一个“有作品、有观点、有温度”的入口。</h2>
+          </div>
+          <div class="about-card reveal">
+            <p id="about-summary">
+              我关注产品体验、前端实现和内容组织方式，喜欢把复杂信息整理成更容易理解的形式。
+            </p>
+            <div class="tag-list" id="about-tags"></div>
+          </div>
+        </section>
+
+        <section class="section" id="strengths">
+          <div class="section-heading reveal">
+            <p class="eyebrow">能力概览</p>
+            <h2>我正在持续打磨的几个方向。</h2>
+          </div>
+          <div class="card-grid" id="strength-list"></div>
+        </section>
+
+        <section class="section" id="projects">
+          <div class="section-heading reveal">
+            <p class="eyebrow">精选项目</p>
+            <h2>先放一个基础版本，后面可以继续扩展成完整作品集。</h2>
+          </div>
+          <div class="project-list" id="project-list"></div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+          <div class="section-heading reveal">
+            <p class="eyebrow">联系我</p>
+            <h2>如果你也在做有意思的事情，欢迎一起交流。</h2>
+          </div>
+          <div class="contact-card reveal">
+            <p id="contact-text">
+              目前这个区域适合放邮箱、社交账号、GitHub 或微信引导。
+            </p>
+            <div class="contact-links" id="contact-links"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>
+          <span id="footer-name">个人主页</span>
+          <span class="footer-divider">/</span>
+          <span id="footer-year"></span>
+        </p>
+      </footer>
+    </div>
+
+    <script type="module" src="./src/scripts/main.js"></script>
+  </body>
+</html>
