@@ -26,7 +26,11 @@ TIMESTAMP="$(date '+%Y-%m-%d %H:%M:%S %z')"
 BRANCH_NAME="$(git -C "$ROOT_DIR" branch --show-current 2>/dev/null || echo "unknown")"
 CHANGED_FILES="$(git -C "$ROOT_DIR" diff --cached --name-status)"
 
-LOG_ENTRY="$(printf '### %s\n\n- 时间：`%s`\n- 分支：`%s`\n- 提交说明：`%s`\n- 变更文件：\n' "$TIMESTAMP" "$TIMESTAMP" "$BRANCH_NAME" "$COMMIT_MESSAGE")"
+printf -v LOG_ENTRY '### %s\n\n- 时间：`%s`\n- 分支：`%s`\n- 提交说明：`%s`\n- 变更文件：\n' \
+  "$TIMESTAMP" \
+  "$TIMESTAMP" \
+  "$BRANCH_NAME" \
+  "$COMMIT_MESSAGE"
 
 while IFS=$'\t' read -r status path; do
   [ -n "${path:-}" ] || continue

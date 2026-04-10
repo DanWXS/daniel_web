@@ -89,12 +89,22 @@ python3 -m http.server 8000
 
 <!-- commit-log:start -->
 
+### 2026-04-11 02:08:15 +0800
+
+- 时间：`2026-04-11 02:08:15 +0800`
+- 分支：`master`
+- 提交说明：`fix: improve commit log formatting`
+- 变更文件：
+- `M` `README.md`
+- `M` `scripts/commit-with-log.sh`
+
 ### 2026-04-11 02:07:25 +0800
 
 - 时间：`2026-04-11 02:07:25 +0800`
 - 分支：`master`
 - 提交说明：`feat: initialize personal website`
-- 变更文件：- `A` `404.html`
+- 变更文件：
+- `A` `404.html`
 - `A` `README.md`
 - `A` `_headers`
 - `A` `index.html`
