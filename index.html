@@ -19,10 +19,10 @@
           <span id="brand-name">个人主页</span>
         </a>
         <nav class="site-nav" aria-label="主要导航">
-          <a href="#about">关于我</a>
-          <a href="#strengths">能力</a>
-          <a href="#projects">项目</a>
-          <a href="#contact">联系</a>
+          <a href="#blog">Blog</a>
+          <a href="#ai">AI</a>
+          <a href="#recommendations">推荐</a>
+          <a href="#music">Music</a>
         </nav>
       </header>
 
@@ -35,8 +35,8 @@
               这里是我的线上名片，也是我整理作品、表达观点和记录成长的地方。
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#projects">查看项目</a>
-              <a class="button button-secondary" href="#contact">联系我</a>
+              <a class="button button-primary" href="#blog">进入 Blog</a>
+              <a class="button button-secondary" href="#ai">查看 AI 模块</a>
             </div>
           </div>
 
@@ -68,8 +68,8 @@
 
         <section class="section section-grid" id="about">
           <div class="section-heading reveal">
-            <p class="eyebrow">关于我</p>
-            <h2>希望把个人网页做成一个“有作品、有观点、有温度”的入口。</h2>
+            <p class="eyebrow">Manifesto</p>
+            <h2>极简不是减少内容，而是减少噪音。</h2>
           </div>
           <div class="about-card reveal">
             <p id="about-summary">
@@ -79,34 +79,84 @@
           </div>
         </section>
 
-        <section class="section" id="strengths">
+        <section class="section" id="blog">
           <div class="section-heading reveal">
-            <p class="eyebrow">能力概览</p>
-            <h2>我正在持续打磨的几个方向。</h2>
+            <p class="eyebrow">Blog</p>
+            <h2>写作与记录。</h2>
           </div>
-          <div class="card-grid" id="strength-list"></div>
+          <div class="card-grid" id="blog-list"></div>
         </section>
 
-        <section class="section" id="projects">
+        <section class="section" id="ai">
           <div class="section-heading reveal">
-            <p class="eyebrow">精选项目</p>
-            <h2>先放一个基础版本，后面可以继续扩展成完整作品集。</h2>
+            <p class="eyebrow">AI</p>
+            <h2>接口将逐步接入，先搭建稳定框架。</h2>
           </div>
-          <div class="project-list" id="project-list"></div>
+          <div class="ai-widget reveal">
+            <div class="ai-widget-header">
+              <p class="project-meta" id="ai-widget-label">Daily arXiv Pick</p>
+              <p class="ai-widget-hint" id="ai-widget-hint">
+                输入研究主题后，系统会结合 arXiv 与 ChatGPT 生成今日推荐。
+              </p>
+            </div>
+            <div class="ai-widget-controls">
+              <input
+                id="paper-topic"
+                class="ai-input"
+                type="text"
+                placeholder="例如: llm agents, diffusion, retrieval"
+              />
+              <button class="button button-primary" id="paper-fetch" type="button">
+                获取今日推荐
+              </button>
+            </div>
+            <div class="ai-widget-result" id="paper-result">
+              <p class="ai-widget-empty">点击按钮后将显示今日推荐论文。</p>
+            </div>
+          </div>
+          <div class="project-list" id="ai-list"></div>
         </section>
 
-        <section class="section contact-section" id="contact">
+        <section class="section" id="recommendations">
           <div class="section-heading reveal">
-            <p class="eyebrow">联系我</p>
-            <h2>如果你也在做有意思的事情，欢迎一起交流。</h2>
+            <p class="eyebrow">Recommendations</p>
+            <h2>近期推荐清单。</h2>
           </div>
-          <div class="contact-card reveal">
-            <p id="contact-text">
-              目前这个区域适合放邮箱、社交账号、GitHub 或微信引导。
+          <div class="recommend-grid" id="recommend-list"></div>
+        </section>
+
+        <section class="section" id="music">
+          <div class="section-heading reveal">
+            <p class="eyebrow">Music</p>
+            <h2>像挑一张唱片一样选择今天的声音。</h2>
+          </div>
+          <div class="album-wall reveal">
+            <div class="album-wall-header">
+              <p class="project-meta" id="album-wall-title">Album Wall / Pick One</p>
+              <p class="ai-widget-hint" id="album-wall-hint">
+                你可以从 QQ 音乐添加专辑。若某专辑有可播放音源，放上唱片后会直接在站内播放。
+              </p>
+            </div>
+            <div class="album-grid" id="album-grid"></div>
+          </div>
+          <div class="music-card reveal">
+            <p class="music-meta">Turntable</p>
+            <h3 class="music-title" id="music-title">请选择一张专辑</h3>
+            <p class="music-subtitle" id="music-artist">--</p>
+            <p class="music-hint" id="music-hint">
+              浏览器可能阻止自动播放。若未自动播放，请点击 Play。若无音源，将跳转 QQ 音乐。
             </p>
-            <div class="contact-links" id="contact-links"></div>
+            <div class="music-actions">
+              <button class="button button-primary" id="music-toggle" type="button">Play</button>
+              <button class="button button-secondary" id="music-stop" type="button">Stop</button>
+              <a class="button" id="music-open-qq" href="https://y.qq.com" target="_blank" rel="noreferrer">
+                打开 QQ 音乐
+              </a>
+            </div>
+            <audio id="bgm-player" preload="auto"></audio>
           </div>
         </section>
+
       </main>
 
       <footer class="site-footer">

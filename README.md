@@ -1,6 +1,6 @@
 # Daniel Wang Personal Website
 
-这是 `web` 目录下的独立个人主页仓库，当前按纯静态站方式组织，适合直接部署到 Cloudflare Pages。
+这是 `web` 目录下的独立个人主页仓库，当前是 `静态页面 + Cloudflare Pages Functions` 组合，可直接部署到 Cloudflare Pages。
 
 ## 当前状态
 
@@ -19,6 +19,9 @@ web/
 ├── index.html
 ├── robots.txt
 ├── sitemap.xml
+├── functions
+│   └── api
+│       └── daily-paper.js
 ├── scripts
 │   └── commit-with-log.sh
 └── src
@@ -33,9 +36,10 @@ web/
 
 ## 常用修改位置
 
-- 个人信息、项目、联系方式：`src/scripts/site-content.js`
+- 个人信息和模块内容：`src/scripts/site-content.js`
 - 页面结构：`index.html`
 - 视觉样式：`src/styles/main.css`
+- 每日 arXiv 推荐 API：`functions/api/daily-paper.js`
 - Cloudflare Pages 响应头：`_headers`
 - 搜索引擎爬虫规则：`robots.txt`
 
@@ -59,6 +63,31 @@ python3 -m http.server 8000
 - Build output directory: `.`
 
 如果你以后把这个项目再放回更大的 monorepo 子目录，再把 `Root directory` 改回 `web` 即可。
+
+### 环境变量（AI 功能必填）
+
+在 Cloudflare Pages 项目设置中添加：
+
+- `OPENAI_API_KEY`（Secret）
+
+否则 `/api/daily-paper` 会返回 `Missing OPENAI_API_KEY`。
+
+## 音乐专辑墙配置
+
+音乐区现在是“专辑墙 + 唱片机”模式，配置文件在：
+
+- `src/scripts/site-content.js` -> `music.albums`
+
+每张专辑支持字段：
+
+- `title` / `artist` / `cover`
+- `qqMusicUrl`：点击后跳转到 QQ 音乐对应专辑/歌曲页
+- `audioSrc`：可直接播放的音频链接（可选）
+
+说明：
+
+- 如果只填 `qqMusicUrl`，网页会展示专辑并支持跳转 QQ 音乐，但无法站内直接播放。
+- 如果同时填了 `audioSrc`，点击“放上唱片”后可在网页内播放。
 
 ### 自定义域名
 
@@ -88,6 +117,20 @@ python3 -m http.server 8000
 ## Commit 记录
 
 <!-- commit-log:start -->
+
+### 2026-04-11 12:52:56 +0800
+
+- 时间：`2026-04-11 12:52:56 +0800`
+- 分支：`main`
+- 提交说明：`feat: add daily arxiv picker and album-wall music module`
+- 变更文件：
+- `M` `README.md`
+- `A` `docs/chatgpt-api-integration.md`
+- `A` `functions/api/daily-paper.js`
+- `M` `index.html`
+- `M` `src/scripts/main.js`
+- `M` `src/scripts/site-content.js`
+- `M` `src/styles/main.css`
 
 ### 2026-04-11 02:08:15 +0800
 

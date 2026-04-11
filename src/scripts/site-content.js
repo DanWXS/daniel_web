@@ -1,78 +1,115 @@
 const siteContent = {
   brandName: "Daniel Wang",
-  title: "Daniel Wang 的个人主页",
-  status: "Cloudflare Pages 准备就绪",
-  role: "开发者 / 内容创作者 / 设计爱好者",
-  location: "中国 · Remote Friendly",
+  title: "Daniel Wang / Notes, AI, Selections",
+  status: "Bauhaus Minimal Edition",
+  role: "Builder / Thinker / Curator",
+  location: "China · Remote",
   updatedAt: "2026.04",
-  currentFocus: "Web 体验设计、个人表达与长期作品沉淀",
+  currentFocus: "Writing, AI Experiments, Curated References",
   description:
-    "你好，这里是 Daniel Wang 的个人主页。我会在这里持续整理项目、想法和正在进行的探索。",
+    "这里不是个人宣传页，而是一个持续更新的工作台。内容分成 Blog、AI、推荐三个模块，保持简洁、真实、可生长。",
   about:
-    "我喜欢把混乱的信息梳理成更有结构的页面，也喜欢把功能、视觉与表达放在一起思考。这个版本先聚焦“可阅读、可扩展、可继续装修”，让个人主页先上线，再逐步补充细节。",
-  tags: ["前端开发", "UI 细节", "内容组织", "个人品牌", "持续迭代"],
-  strengths: [
+    "我用这个首页记录正在进行的思考。视觉保持极简和几何秩序，模块保持克制，重点放在内容本身。",
+  tags: ["Bauhaus", "Minimal", "Writing", "AI", "Curated List"],
+  blog: [
     {
-      title: "页面搭建",
-      description: "从结构、排版到响应式布局，快速完成一个清爽稳定的网页基础版本。"
+      title: "构建一个能长期维护的个人站",
+      description: "记录从静态站开始，到逐步接入交互和服务能力的过程。"
     },
     {
-      title: "信息表达",
-      description: "把简介、经历、项目和联系方式整理成更容易阅读和记忆的内容结构。"
+      title: "写作作为思考接口",
+      description: "把分散想法压缩成可以复用的笔记和公开表达。"
     },
     {
-      title: "持续优化",
-      description: "先做出能用版本，再根据你的真实内容逐步丰富作品、经历和视觉细节。"
+      title: "审美与功能如何共存",
+      description: "不牺牲可用性的前提下，保留视觉语言的锋利感。"
     }
   ],
-  projects: [
+  ai: [
     {
-      name: "个人主页基础版",
-      type: "Website Starter",
+      name: "AI Module / Coming Soon",
+      type: "Roadmap",
       description:
-        "当前这个项目本身就是一个起点：结构清晰、样式完整、零依赖，适合作为后续扩展作品集和博客的基础。",
-      linkLabel: "当前页面",
-      link: "#top"
+        "后续这里会接入 API，用于问答、灵感发散和知识检索。",
+      linkLabel: "预留 API 接口",
+      link: "#ai"
     },
     {
-      name: "项目展示位",
-      type: "Case Study Slot",
+      name: "Prompt Lab",
+      type: "Experiment",
       description:
-        "这里适合放你最有代表性的项目，例如实习作品、比赛项目、独立开发产品或技术文章。",
-      linkLabel: "替换为真实项目",
-      link: "#projects"
+        "持续测试不同提示词结构，积累稳定可复用的调用模板。",
+      linkLabel: "即将上线",
+      link: "#ai"
     },
     {
-      name: "未来拓展",
-      type: "Next Step",
+      name: "Automated Workflow",
+      type: "Pipeline",
       description:
-        "下一步可以继续接博客列表、项目详情页、深色模式、CMS 内容管理，或直接迁移到前端框架。",
-      linkLabel: "继续迭代",
-      link: "#contact"
+        "目标是把写作、整理、发布串成自动化流，减少重复操作。",
+      linkLabel: "规划中",
+      link: "#ai"
     }
   ],
-  contacts: [
+  aiWidget: {
+    title: "Daily arXiv Pick",
+    defaultTopic: "llm agents",
+    hint: "输入研究主题后，系统会结合 arXiv 与 ChatGPT 生成今日推荐。"
+  },
+  recommendations: [
     {
-      label: "网站",
-      value: "daniel-wang-own.cloud",
-      href: "https://daniel-wang-own.cloud"
+      title: "Books",
+      items: ["Designing Design", "Steal Like an Artist", "The Shape of Design"]
     },
     {
-      label: "邮箱",
-      value: "hello@example.com",
-      href: "mailto:hello@example.com"
+      title: "Websites",
+      items: [
+        "Awwwards - Web inspiration",
+        "Are.na - Research moodboard",
+        "Nowness - Visual references"
+      ]
     },
     {
-      label: "GitHub",
-      value: "github.com/yourname",
-      href: "https://github.com/yourname"
-    },
-    {
-      label: "小红书 / 即刻 / B站",
-      value: "填写你的社交主页",
-      href: "#contact"
+      title: "Sound",
+      items: ["Lo-fi ambient", "Minimal piano", "Electronic downtempo"]
     }
-  ]
+  ],
+  music: {
+    wallTitle: "Album Wall / Pick One",
+    wallHint:
+      "你可以从 QQ 音乐添加专辑。若某专辑有可播放音源，放上唱片后会直接在站内播放。",
+    autoplayHint:
+      "浏览器可能阻止自动播放。若未自动播放，请点击 Play。若无音源，将跳转 QQ 音乐。",
+    albums: [
+      {
+        id: "album-1",
+        title: "Album Placeholder A",
+        artist: "Artist Name",
+        cover:
+          "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=900&q=80",
+        qqMusicUrl: "https://y.qq.com",
+        audioSrc: ""
+      },
+      {
+        id: "album-2",
+        title: "Album Placeholder B",
+        artist: "Artist Name",
+        cover:
+          "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=900&q=80",
+        qqMusicUrl: "https://y.qq.com",
+        audioSrc: ""
+      },
+      {
+        id: "album-3",
+        title: "Album Placeholder C",
+        artist: "Artist Name",
+        cover:
+          "https://images.unsplash.com/photo-1485579149621-3123dd979885?auto=format&fit=crop&w=900&q=80",
+        qqMusicUrl: "https://y.qq.com",
+        audioSrc: ""
+      }
+    ]
+  }
 };
 
 export default siteContent;
